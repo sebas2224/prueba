@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solamente vos — Frasco de amor</title>
+
+<style>
+:root{
+  --bg:#2b0f14;
+  --paper:#3a2428;
+  --ink:#f2e6d8;
+  --red:#b22234;
+  --accent:#7a1c28;
+}
+
+html,body{
+  margin:0;
+  height:100%;
+  font-family: 'Palatino Linotype','Book Antiqua',Palatino,serif;
+  background:radial-gradient(circle,#3b141c,#1a070b);
+}
+
+.wrap{
+  min-height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:32px;
+}
+
+.card{
+  width:1000px;
+  max-width:96%;
+  background:linear-gradient(180deg,#2a1014,#1b090c);
+  border-radius:20px;
+  box-shadow:0 20px 60px rgba(0,0,0,.6);
+  padding:32px;
+}
+
+h1{
+  margin:0;
+  font-size:34px;
+  color:#e7c1c6;
+}
+
+.lead{
+  margin-top:6px;
+  color:#d4a6ad;
+}
+
+.dedication{
+  margin-top:10px;
+  font-style:italic;
+  color:#c08a93;
+}
+
+.jar-area{
+  display:flex;
+  gap:30px;
+  margin-top:26px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.jar{
+  flex:0 0 360px;
+}
+
+.jar-illustration{
+  width:320px;
+  height:420px;
+  border-radius:30px;
+  background:
+    radial-gradient(circle at 50% 20%,rgba(255,255,255,.2),transparent 50%),
+    linear-gradient(180deg,#3a1a1f,#200b0e);
+  border:4px solid rgba(178,34,52,.4);
+  box-shadow:inset 0 10px 30px rgba(0,0,0,.6);
+  position:relative;
+  overflow:hidden;
+}
+
+.envelopes{
+  position:absolute;
+  inset:0;
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  grid-template-rows:repeat(8,1fr);
+  gap:6px;
+  padding:12px;
+}
+
+.envelope{
+  background:rgba(242,230,216,.9);
+  color:#7a1c28;
+  border-radius:6px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 2px 6px rgba(0,0,0,.4);
+  transition:.25s;
+}
+
+.envelope:hover{
+  transform:scale(1.15);
+}
+
+.envelope.opened{
+  opacity:.35;
+  pointer-events:none;
+}
+
+.controls{
+  flex:1;
+  min-width:300px;
+}
+
+button{
+  background:linear-gradient(180deg,#b22234,#7a1c28);
+  color:#fff;
+  border:0;
+  padding:12px 20px;
+  border-radius:12px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 6px 18px rgba(178,34,52,.6);
+}
+
+.msg-panel{
+  margin-top:18px;
+  background:linear-gradient(180deg,#4a2d31,#2c171a);
+  border-radius:18px;
+  padding:22px;
+  min-height:260px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.05);
+}
+
+.message{
+  font-size:18px;
+  line-height:1.6;
+  color:var(--ink);
+  white-space:pre-wrap;
+}
+
+.meta{
+  margin-top:14px;
+  font-size:13px;
+  color:#d2a6ac;
+}
+
+footer{
+  margin-top:24px;
+  text-align:center;
+  font-size:13px;
+  color:#c08a93;
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<div class="card">
+
+<h1>Solamente vos</h1>
+<p class="lead">Un frasco virtual con cartas de amor para <strong>Shaiel</strong></p>
+<div class="dedication">«Cincuenta razones. Todas llevan a vos.»</div>
+
+<div class="jar-area">
+
+<div class="jar">
+  <div class="jar-illustration">
+    <div class="envelopes" id="envelopes"></div>
+  </div>
+</div>
+
+<div class="controls">
+  <button id="resetBtn">Reiniciar cartas</button>
+
+  <div class="msg-panel">
+    <div class="message" id="message">
+      Tocá un sobre y leé lo que me gusta de vos.
+    </div>
+    <div class="meta" id="count">Cartas restantes: 50</div>
+  </div>
+</div>
+
+</div>
+
+<footer>
+Creado con amor por Sebastián ♥
+</footer>
+
+</div>
+</div>
+
+<script>
+const messages = [
+"1. Tus anteojos rojos me provocan ganas imposibles de controlar.",
+"2. Quiero ser el frío que te obligue a buscar mi abrazo para calentarte.",
+"3. Tu mirada tiene un brillo pícaro que me invita a descubrir qué esconde.",
+"4. Tus labios en la pantalla me tientan a cruzar la distancia ya mismo.",
+"5. Quiero ser el calor que sientas cuando el frío te roce la piel.",
+"6. Ojalá pronto pueda susurrarte al oído lo mucho que me provocas.",
+"7. Quiero ser el motivo de que te muerdas el labio sin darte cuenta.",
+"8. Quiero pasar de imaginar tu calor a sentirlo contra mi pecho.",
+"9. Me gusta cómo existís, como si el mundo necesitara exactamente eso.",
+"10. Tu risa en silencio debe ser el sonido más lindo que aún no escuché.",
+"11. Quiero ser la razón de que sonrías mirando el celular.",
+"12. Tu mirada mezcla dulzura y travesura como nadie.",
+"13. Tus labios en la pantalla me piden un beso que aún no llega.",
+"14. La distancia me enseña paciencia, pero también ganas.",
+"15. Imagino tu voz diciendo mi nombre y ya me gana la sonrisa.",
+"16. Quiero pasar del “te imagino” al “te tengo”.",
+"17. Ojalá pronto mis manos dejen de imaginarte y empiecen a recordarte.",
+"18. Invierno + vos cerca = la ecuación perfecta.",
+"19. Quiero verte sonreír en persona, sin wifi de por medio.",
+"20. No sé cuándo pasaste a ser imprescindible.",
+"21. Pensarte es suave, silencioso y adictivo.",
+"22. Ya no quiero un mundo donde no estés.",
+"23. Me atrapaste con ternura y travesura.",
+"24. Tu abrazo es el lugar donde quiero envejecer.",
+"25. Si existe el arte, en vos cobra sentido.",
+"26. No sé desde qué segundo exacto empezaste a ocuparme el pecho entero, pero ahora no imagino un día sin pensarte.",
+"27. Hay algo en tu risa que me desordena sin permiso ni aviso, y me dan ganas de coleccionarla en horas infinitas.",
+"28. No recuerdo el momento preciso en que pasó, pero de pronto eras lo único que quería cerca todo el tiempo, siempre.",
+"29. Me gustas tanto que duele un poco no tenerte ya compartiendo el mismo aire,
+las mismas mañanas lentas.",
+"30. No sé cómo lo hacés, pero me dan ganas de compartir contigo hasta las horas más aburridas del día.",
+"31. Me gustas de una manera que no explica calendarios ni razones, solo quiero vivirlo todo a tu ritmo.",
+"32. Tu sonrisa me desarma sin aviso y lo único que deseo es verte sonreír durante horas a mi lado.",
+"33. Me gustas tanto que a veces me distraigo pensando en cómo sería rozarte la mano “sin querer” durante una tarde larga juntos.",
+"34. No sé desde qué momento empezaste a volverme loco, pero ahora solo quiero horas contigo para ver si esa mirada tuya termina en un beso robado.",
+"35. Hay algo en vos que me acelera el pulso suave y me hace querer compartir horas enteras donde el roce sea cada vez menos accidental.",
+"36. No recuerdo el día exacto en que me atrapaste, pero quiero perderme en ratos largos contigo donde las miradas se vuelvan caricias sin palabras.",
+"37. Me gustas desde esta orilla lejana donde cada kilómetro se siente como un latido extra, y cuento las horas como quien recoge estrellas para dárselas.",
+"38. La distancia dibuja tu silueta en el aire y yo la sigo con los ojos cerrados, esperando el momento en que el mapa se doble y nos una.",
+"39. No sé desde qué huso horario empezaste a ser mía, pero cada amanecer aquí es un paso más cerca de despertarme con tu luz al lado.",
+"40. La distancia me enseña a quererte en diferido, como una película que pauso para saborear cada escena, contando fotogramas hasta el reencuentro.",
+"41. Cada hora que pasa sin verte es un pétalo que arranco de un calendario imaginario, y el último será el primero en que te toque de verdad.",
+"42. La espera sabe a café que se enfría despacio, amargo al principio, dulce cuando pienso en el sorbo que daremos juntos, y el reloj cuenta granos de arena que ya huelen a tu perfume.",
+"43. La cuenta regresiva no es de números, es de semáforos que cambian en ciudades ajenas, verde, verde, verde… hasta que el último sea tu abrazo.",
+"44. Hay un código de estrellas que parpadea solo para mí desde tu cielo, yo lo descifro letra por letra cada noche, y las horas son solo el tiempo que tarda la luz en llegar a mis ojos.",
+"45. Me gustas como el silencio que existe antes de que nazca la primera palabra del universo, un vacío que no pide nada, pero que ya contiene todo lo que podría ser dicho, y yo solo quiero habitar ese silencio contigo eternamente.",
+"46. Hay en vos una eternidad que cabe en un parpadeo, el tiempo se dobla sobre sí mismo cuando pienso en tu forma de estar, y mis escritos es solo el intento humilde de medir lo inconmensurable",
+"47. Me gustas como el horizonte que nunca se alcanza, pero que da sentido al caminar, al respirar, al seguir existiendo, porque saber que estás allá hace que cada paso sea un acto de fe.",
+"48. Eres la pausa entre dos respiraciones del universo, ese espacio donde nada ocurre y todo es posible, y mi corazón late solo para ocupar esa pausa contigo.",
+"49. Eres el bandoneón que suspira en una milonga olvidada de la pampa, donde el acorde se estira como el horizonte sin fin, y mi gusto por vos es esa nota que vibra sola, sabiendo que algún día bailaremos el mismo compás.",
+"50.  Me gustas como el tango que nace en el arrabal y cruza el río sin pedir permiso, una pregunta existencial que no busca respuesta sino eco, y mi corazón late al ritmo de esa pregunta, esperando el día en que bailemos sin distancia de por medio."
+];
+
+const env = document.getElementById("envelopes");
+const msg = document.getElementById("message");
+const count = document.getElementById("count");
+const reset = document.getElementById("resetBtn");
+
+let remaining = [];
+
+function render(){
+  env.innerHTML="";
+  remaining = [...messages];
+  messages.forEach((_,i)=>{
+    const e=document.createElement("div");
+    e.className="envelope";
+    e.textContent=i+1;
+    e.onclick=()=>{
+      if(!remaining[i]) return;
+      e.classList.add("opened");
+      msg.textContent=messages[i];
+      remaining[i]=null;
+      update();
+    };
+    env.appendChild(e);
+  });
+  update();
+}
+
+function update(){
+  count.textContent=`Cartas restantes: ${remaining.filter(Boolean).length}`;
+}
+
+reset.onclick=()=>{
+  msg.textContent="Tocá un sobre y leé lo que me gusta de vos.";
+  render();
+};
+
+render();
+</script>
+
+</body>
+</html>
